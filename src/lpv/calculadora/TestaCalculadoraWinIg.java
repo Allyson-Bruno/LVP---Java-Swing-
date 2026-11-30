@@ -1,4 +1,4 @@
-package lpv.segundalista;
+package lpv.calculadora;
 
 public class TestaCalculadoraWinIg {
 

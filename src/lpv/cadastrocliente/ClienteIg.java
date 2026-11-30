@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -27,7 +28,6 @@ import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
-import java.awt.event.KeyEvent;
 
 public class ClienteIg extends JFrame {
 
@@ -53,6 +53,7 @@ public class ClienteIg extends JFrame {
 	private JRadioButtonMenuItem radioItemPequeno;
 	private JRadioButtonMenuItem radioItemGrande;
 	private JRadioButtonMenuItem radioItemMedio;
+	private JMenuItem itemAnalisaCredito;
 
 	/**
 	 * Launch the application.
@@ -123,6 +124,10 @@ public class ClienteIg extends JFrame {
 		
 		menuArquivo.add(itemMenuNovoCliente);
 		
+		//Relacionado a análise de crédito.
+		itemAnalisaCredito = new JMenuItem("Análise de crédito");
+		menuArquivo.add(itemAnalisaCredito);
+		
 		itemMenuSair = new JMenuItem("Sair");
 		
 		//Segundo atalho.
@@ -176,7 +181,7 @@ public class ClienteIg extends JFrame {
 			}
 		});
 		
-		//Importante adicionar eles no grupo para o funcionamento.
+		//Fundamental para o funcionamento de componentes radio. 
 		ButtonGroup buttonGroup = new ButtonGroup();
 
 		buttonGroup.add(radioItemPequeno);
@@ -252,14 +257,14 @@ public class ClienteIg extends JFrame {
 		//Apresenta os dados visualmente.
 		table = new JTable(modeloTabela);
 		
-		//Usuário pode selecionar uma linha por vez.
+		//Usuário pode apenas selecionar uma linha por vez.
 		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		
 		//Já aclopa a tabela.
 		JScrollPane scrollPane = new JScrollPane(table);
 		
 		//O JPopuMenu deve ser associado a tabela.
-		//Se não existe tabela não tem popu, ou deveria aparecer mesmo sem?
+		//Se não existe tabela não tem popup.
 		JPopupMenu jPopupVisualizarCliente = new JPopupMenu();
 		
 		//O item de visualizar deve abrir a JDialog com as informações do cliente.
@@ -364,6 +369,18 @@ public class ClienteIg extends JFrame {
 		
 		lblBarraStatus = new JLabel("Pronto");
 		panelBotoes.add(lblBarraStatus);
+		
+		//Alteração de crédito: Mostrar a JDialog AnaliseCreditoDialog.
+		//Tem que ficar aqui para o modelo da tabela não entrar com null.
+		itemAnalisaCredito.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+						
+				AnaliseCreditoDialog analise = new AnaliseCreditoDialog
+					(ClienteIg.this, modeloTabela);
+						
+				analise.setVisible(true);
+			}
+		});
 		
 		//Área dos botões.
 		

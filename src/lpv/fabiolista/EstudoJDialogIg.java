@@ -27,6 +27,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.JComboBox;
 
 public class EstudoJDialogIg extends JFrame {
 
@@ -92,7 +93,25 @@ public class EstudoJDialogIg extends JFrame {
 		});
 		
 		menuControle.add(itemComponenteControle);
+		
+		JComboBox<String> comboBox = new JComboBox<>();
+		menuBar.add(comboBox);
+		
+		comboBox.addItem("Ana");
+		comboBox.addItem("Luciana");
+		
+		//Testando seu actionListener.
+		comboBox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
 
+				if(comboBox.getSelectedItem().equals("Ana")) {
+					System.out.println("Olá Ana Paula");
+				}
+			}
+		});
+		
+		
+		
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
@@ -143,9 +162,11 @@ public class EstudoJDialogIg extends JFrame {
 		spinner.addChangeListener(new ChangeListener() {
 			public void stateChanged(ChangeEvent e) {
 				int numeroAtual =  (int) spinner.getValue();
-				if (numeroAtual == 10) {
-					System.out.println("Você chegou no número dez");
-				}
+				
+				//Controlando slider e jprogressbar pelo spinner.
+				slider.setValue(numeroAtual);
+				progressBar.setValue(numeroAtual);
+			
 			}
 		});
 		

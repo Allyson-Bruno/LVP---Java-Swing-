@@ -31,6 +31,7 @@ public class ArcoIrisIg extends JFrame {
 	 * Create the frame.
 	 */
 	public ArcoIrisIg() {
+		getContentPane().setBackground(new Color(255, 255, 255));
 		setTitle("Arco-Íris");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
@@ -39,8 +40,10 @@ public class ArcoIrisIg extends JFrame {
 		
 		ContextoGrafico contextoGrafico = new ContextoGrafico();
 		
+		contextoGrafico.setBackground(Color.WHITE);
+		
 		//Não esquecer de adicionar e instanciar o componente.
-		add(contextoGrafico);
+		getContentPane().add(contextoGrafico);
 		
 		
 	}//Fim do construtor principal (Janela)
@@ -106,7 +109,6 @@ public class ArcoIrisIg extends JFrame {
 				diametro -= 2 * espessura;
 				
 			}
-		
 		
 		}//Alterações no Jpanel.
 

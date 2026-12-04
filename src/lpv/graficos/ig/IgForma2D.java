@@ -139,13 +139,7 @@ public class IgForma2D extends JFrame {
 		public FormaGeometrica() {
 		
 		}
-		
-		public FormaGeometrica(String nome, int x, int y) {
-			this.nome = nome;
-			this.x = x;
-			this.y = y;
-		}
-		
+
 		@Override
 		protected void paintComponent(Graphics g) {
 			super.paintComponent(g);
